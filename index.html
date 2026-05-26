@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Projeto Agrinho 2026 - Conservação de Água: Monitoramento de solo por sensores. Irrigação exata que evita o desperdício hídrico">
+  <title>Agrinho 2026 | Água Inteligente no Campo</title>
+  
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <button id="darkModeToggle" class="dark-mode-btn" aria-label="Alternar modo escuro">🌙 Modo Escuro</button>
+
+  <header>
+    <div class="logo-area">
+      <div class="logo-svg">
+        <svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="45" fill="#1a6d8f" />
+          <path d="M50 30 L65 50 L60 50 L50 38 L40 50 L35 50 Z" fill="#4fc3f7" />
+          <rect x="45" y="52" width="10" height="25" fill="#8B4513" />
+          <circle cx="50" cy="80" r="6" fill="#4fc3f7" />
+          <path d="M30 65 Q50 75 70 65" stroke="#fff" stroke-width="3" fill="none" />
+          <text x="50" y="92" text-anchor="middle" fill="white" font-size="8" font-weight="bold">💧</text>
+        </svg>
+      </div>
+      <h1>💧 <span>Água Inteligente</span> no Campo</h1>
+    </div>
+    <p class="subtitle">Conservação de água com sensores de solo e irrigação de precisão</p>
+  </header>
+
+  <main>
+    <!-- Seção de boas-vindas personalizada -->
+    <section class="card welcome-card">
+      <h2>👨‍🌾 Olá, produtor consciente!</h2>
+      <div id="greetingArea">
+        <p id="dynamicGreeting">Digite seu nome para uma mensagem personalizada:</p>
+        <input type="text" id="userName" placeholder="Seu nome" aria-label="Nome do usuário">
+        <button id="greetBtn">Saudar 💧</button>
+      </div>
+    </section>
+
+    <!-- Simulador de Irrigação Inteligente com Sensor de Umidade -->
+    <section class="card simulator-card">
+      <h2>📡 Simulador de Irrigação Inteligente</h2>
+      <p>Monitoramento em tempo real da umidade do solo com sensor virtual</p>
+      
+      <div class="sensor-panel">
+        <div class="sensor-display">
+          <div class="sensor-icon">🌱📊</div>
+          <div class="umidade-info">
+            <label>Umidade atual do solo:</label>
+            <div class="umidade-bar-container">
+              <div id="umidadeBar" class="umidade-bar" style="width: 45%"></div>
+            </div>
+            <span id="umidadeValor">45</span>%
+          </div>
+        </div>
+        
+        <div class="sensor-controls">
+          <button id="simularChuvaBtn">🌧️ Simular Chuva (+15%)</button>
+          <button id="simularSecagemBtn">☀️ Simular Secagem (-10%)</button>
+          <button id="irrigacaoAutomaticaBtn">💧 Irrigação Automática</button>
+        </div>
+        
+        <div id="alertaIrrigacao" class="alerta-box">
+          <!-- Alerta será injetado via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Calculadora de Economia de Água -->
+    <section class="card calculator-card">
+      <h2>💰 Calculadora de Economia Hídrica</h2>
+      <p>Compare a irrigação tradicional vs. irrigação inteligente</p>
+      <div class="calc-group">
+        <label for="area">🌾 Área cultivada (hectares):</label>
+        <input type="number" id="area" value="10" step="1" min="1">
+        
+        <label for="tradicional">💧 Consumo tradicional (litros/hectare/dia):</label>
+        <input type="number" id="tradicional" value="50000" step="5000">
+        
+        <label for="inteligente">💡 Consumo com sensores (litros/hectare/dia):</label>
+        <input type="number" id="inteligente" value="25000" step="5000">
+        
+        <button id="calcEconomiaBtn">Calcular Economia 💰</button>
+      </div>
+      <div id="resultArea" class="result-box"></div>
+    </section>
+
+    <!-- Dicas de Conservação de Água -->
+    <section class="card tips-card">
+      <h2>💡 Dica de Conservação de Água</h2>
+      <div id="tipDisplay" class="tip-box"></div>
+      <button id="newTipBtn">🌿 Nova Dica</button>
+    </section>
+
+    <!-- Galeria de Tecnologias -->
+    <section class="card gallery-card">
+      <h2>📡 Tecnologias que economizam água</h2>
+      <div class="gallery">
+        <div class="gallery-item">
+          <div class="gallery-svg">
+            <svg width="100%" height="180" viewBox="0 0 300 180" preserveAspectRatio="none">
+              <rect width="300" height="180" fill="#2c5f8a" />
+              <rect x="80" y="70" width="140" height="40" rx="5" fill="#4a9eff" />
+              <circle cx="100" cy="90" r="8" fill="#fff" />
+              <circle cx="130" cy="90" r="8" fill="#fff" />
+              <circle cx="160" cy="90" r="8" fill="#fff" />
+              <circle cx="190" cy="90" r="8" fill="#fff" />
+              <text x="150" y="140" text-anchor="middle" fill="white" font-size="14" font-weight="bold">🌱 Sensor de Umidade</text>
+            </svg>
+          </div>
+          <p><strong>Sensores de Solo</strong><br>Monitoramento em tempo real da umidade</p>
+        </div>
+
+        <div class="gallery-item">
+          <div class="gallery-svg">
+            <svg width="100%" height="180" viewBox="0 0 300 180" preserveAspectRatio="none">
+              <rect width="300" height="180" fill="#1e6b5e" />
+              <ellipse cx="150" cy="100" rx="40" ry="25" fill="#4fc3f7" />
+              <path d="M110 100 L80 80 L80 120 Z" fill="#ffb74d" />
+              <path d="M190 100 L220 80 L220 120 Z" fill="#ffb74d" />
+              <circle cx="150" cy="100" r="10" fill="#fff" />
+              <text x="150" y="150" text-anchor="middle" fill="white" font-size="14" font-weight="bold">💧 Gotejamento Inteligente</text>
+            </svg>
+          </div>
+          <p><strong>Irrigação por Gotejamento</strong><br>Água direto na raiz da planta</p>
+        </div>
+
+        <div class="gallery-item">
+          <div class="gallery-svg">
+            <svg width="100%" height="180" viewBox="0 0 300 180" preserveAspectRatio="none">
+              <rect width="300" height="180" fill="#2c3e50" />
+              <rect x="120" y="60" width="60" height="50" fill="#3498db" />
+              <line x1="140" y1="60" x2="140" y2="30" stroke="#e74c3c" stroke-width="3" />
+              <line x1="160" y1="60" x2="160" y2="30" stroke="#e74c3c" stroke-width="3" />
+              <circle cx="140" cy="25" r="5" fill="#e74c3c" />
+              <circle cx="160" cy="25" r="5" fill="#e74c3c" />
+              <text x="150" y="140" text-anchor="middle" fill="white" font-size="14" font-weight="bold">📡 Estação Meteorológica</text>
+            </svg>
+          </div>
+          <p><strong>Estação Meteorológica</strong><br>Previsão e evapotranspiração</p>
+        </div>
+
+        <div class="gallery-item">
+          <div class="gallery-svg">
+            <svg width="100%" height="180" viewBox="0 0 300 180" preserveAspectRatio="none">
+              <rect width="300" height="180" fill="#1a5276" />
+              <rect x="100" y="80" width="100" height="30" fill="#85c1e9" />
+              <rect x="130" y="50" width="40" height="30" fill="#f1c40f" />
+              <circle cx="150" cy="95" r="15" fill="#2e86c1" />
+              <path d="M135 95 L165 95" stroke="#fff" stroke-width="3" />
+              <text x="150" y="140" text-anchor="middle" fill="white" font-size="14" font-weight="bold">📱 App de Controle</text>
+            </svg>
+          </div>
+          <p><strong>Controle Remoto via App</strong><br>Gerencie a irrigação de qualquer lugar</p>
+        </div>
+      </div>
+      <p class="credits">🎨 Tecnologias para agricultura inteligente e conservação hídrica | Conteúdo 100% original</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Projeto desenvolvido para o Concurso Agrinho 2026 - SENAR-PR / SEED-PR</p>
+    <p>Tema: Conservação de Água - Monitoramento de solo por sensores e irrigação exata</p>
+    <p>📍 Tecnologias: HTML5, CSS3, JavaScript | 💧 Água é vida, use com inteligência!</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
